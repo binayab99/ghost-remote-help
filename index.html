@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up Ghost Remote</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;color:#16181f;background:#fff}h1{line-height:1.2}pre{background:#eef1fa;padding:.8rem;border-radius:.5rem;overflow-x:auto}code{font-size:.95em}li{margin:.6rem 0}</style></head><body>
+<h1>Set up Ghost Remote</h1>
+<p>Ghost Remote is an Android remote control for <a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">Ghost Downloader 3</a> on your computer. Ghost Downloader accepts connections only from its own computer, so its port has to be shared with your network once.</p>
+<h2>Windows</h2>
+<ol>
+<li>In Ghost Downloader, turn on <b>Settings &gt; Browser Extension &gt; Enable Browser Extension</b>. Leave it running.</li>
+<li>Download <a href="share-ghost-downloader.ps1" download>share-ghost-downloader.ps1</a> to your Downloads folder.</li>
+<li>Right-click the Start button, open Terminal or PowerShell as administrator, and run:
+<pre>powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\share-ghost-downloader.ps1"</pre></li>
+<li>Enter the address it prints in Ghost Remote and tap <b>Connect</b>.</li>
+<li>Allow the request that Ghost Downloader shows on the computer.</li>
+</ol>
+<p>The script adds one Windows port forward (24380) and one firewall rule for your local network and VPN addresses (100.64.0.0/10). To undo both, run it again with <code>-Remove</code> at the end.</p>
+<h2>Linux</h2>
+<p>This does the same job while it runs. Then enter the computer's address in Ghost Remote.</p>
+<pre>socat TCP-LISTEN:24380,fork,reuseaddr TCP:127.0.0.1:14370</pre>
+<h2>Stay safe</h2>
+<p>The connection is not encrypted. Use it at home or over a VPN, and never forward the port on your router.</p>
+<p>No computer at hand? Tap <b>Try the demo</b> in the app.</p>
+<p><a href="privacy.html">Privacy policy</a>. Ghost Remote is an independent app, not made by the Ghost Downloader project.</p>
+</body></html>
