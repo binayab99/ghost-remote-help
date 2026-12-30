@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Lets Ghost Remote on your phone reach Ghost Downloader on this Windows computer.
+Lets Fetchdeck on your phone reach Ghost Downloader on this Windows computer.
 
 .DESCRIPTION
 Ghost Downloader only accepts connections from the computer it runs on. This script adds one
@@ -21,7 +21,7 @@ pwsh -ExecutionPolicy Bypass -File share-ghost-downloader.ps1
 param([int]$Port = 24380, [int]$GhostPort = 0, [switch]$Remove)
 
 $ErrorActionPreference = 'Stop'
-$rule = 'Ghost Remote'
+$rule = 'Ghost Remote'  # The app's old name, kept so that running this again replaces the earlier rule.
 
 $me = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
 if (-not $me.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
@@ -61,7 +61,7 @@ Start-Service iphlpsvc
 netsh interface portproxy add v4tov4 listenaddress=0.0.0.0 listenport=$Port connectaddress=127.0.0.1 connectport=$GhostPort | Out-Null
 if ($LASTEXITCODE) { Write-Host 'Windows refused the port forward.' -ForegroundColor Red; exit 1 }
 New-NetFirewallRule -DisplayName $rule -Direction Inbound -Action Allow -Protocol TCP -LocalPort $Port `
-    -RemoteAddress LocalSubnet, '100.64.0.0/10' -Description 'Ghost Remote phone app to Ghost Downloader' | Out-Null
+    -RemoteAddress LocalSubnet, '100.64.0.0/10' -Description 'Fetchdeck phone app to Ghost Downloader' | Out-Null
 
 Start-Sleep -Milliseconds 500
 $probe = [Net.Sockets.TcpClient]::new()
@@ -74,7 +74,7 @@ catch {
 finally { $probe.Dispose() }
 
 $suffix = if ($Port -eq 24380) { '' } else { ":$Port" }
-Write-Host "`nReady. Enter one of these addresses in Ghost Remote:`n" -ForegroundColor Green
+Write-Host "`nReady. Enter one of these addresses in Fetchdeck:`n" -ForegroundColor Green
 Get-NetIPAddress -AddressFamily IPv4 -AddressState Preferred |
     Where-Object { $_.IPAddress -notmatch '^(127|169\.254)\.' } |
     ForEach-Object { '  {0}{1}   ({2})' -f $_.IPAddress, $suffix, $_.InterfaceAlias }
