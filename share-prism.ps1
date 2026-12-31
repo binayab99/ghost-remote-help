@@ -9,7 +9,7 @@ every time it starts. This script installs a small helper that passes the phone'
 - it is compiled here, from the source at the end of this script, with the compiler that is part of Windows
 - it runs without a window, as you and not as administrator, and starts when you sign in
 - it asks for the code this script prints, and only passes on what Fetchdeck uses: listing, adding,
-  pausing, resuming and taking downloads off the list
+  pausing, resuming and taking downloads off the list, the speed limit, starting and stopping queues, and statistics
 - a firewall rule admits the local network and 100.64.0.0/10, which NetBird and Tailscale use, and nothing else
 
 The connection itself isn't encrypted, so use it at home or over a VPN, and never forward the port
@@ -65,7 +65,7 @@ using System.Web.Script.Serialization;
 static class Helper
 {
     const int MaxHeader = 8 * 1024, MaxBody = 1024 * 1024;
-    static readonly HashSet<string> Allowed = new HashSet<string> { "info", "list", "add", "pause", "resume", "remove" };
+    static readonly HashSet<string> Allowed = new HashSet<string> { "info", "list", "add", "pause", "resume", "remove", "limit", "queues", "queue", "stats" };
     static readonly string[] Schemes = { "http://", "https://", "ftp://", "ftps://", "magnet:" };
     static readonly SemaphoreSlim Slots = new SemaphoreSlim(24);
     static string code, ipcFile;
