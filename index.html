@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up Fetchdeck</title>
 <style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;color:#16181f;background:#fff}h1{line-height:1.2}pre{background:#eef1fa;padding:.8rem;border-radius:.5rem;overflow-x:auto}code{font-size:.95em}li{margin:.6rem 0}</style></head><body>
 <h1>Set up Fetchdeck</h1>
-<p>Fetchdeck is an Android remote control for <a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">Ghost Downloader 3</a>, <a href="https://jdownloader.org">JDownloader 2</a>, <a href="https://github.com/FortoGraphy/prism-download-manager">Prism</a> and <a href="https://www.qbittorrent.org">qBittorrent</a> on your computer.</p>
+<p>Fetchdeck is an Android remote control for <a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">Ghost Downloader 3</a>, <a href="https://jdownloader.org">JDownloader 2</a>, <a href="https://github.com/FortoGraphy/prism-download-manager">Prism</a>, <a href="https://www.qbittorrent.org">qBittorrent</a> and <a href="https://transmissionbt.com">Transmission</a> on your computer.</p>
 <h2 id="jdownloader">JDownloader</h2>
 <h3>With a My.JDownloader account</h3>
 <p>In JDownloader, open <b>Settings &gt; My.JDownloader</b> and sign in (an account is free). In Fetchdeck choose <b>JDownloader</b> and sign in with the same account. Nothing else is needed, and it works from anywhere.</p>
-<p>Captchas show up in Fetchdeck. Letters and pictures can be solved there; the kinds that need a browser, like reCAPTCHA, have to be solved on the computer.</p>
+<p>Captchas show up in Fetchdeck. Letters, pictures and many of the kinds that need a browser, like reCAPTCHA, can be solved there. If a site doesn't accept the answer, solve it on the computer.</p>
 <h3>Without an account, on your own network</h3>
 <ol>
 <li>In JDownloader, open <b>Settings &gt; Advanced Settings</b> and search for <b>RemoteAPI</b>.</li>
@@ -23,7 +23,7 @@
 <li>Download <a href="share-ghost-downloader.ps1" download>share-ghost-downloader.ps1</a> to your Downloads folder.</li>
 <li>Right-click the Start button, open Terminal or PowerShell as administrator, and run:
 <pre>powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\share-ghost-downloader.ps1"</pre></li>
-<li>Enter the address it prints in Fetchdeck and tap <b>Connect</b>.</li>
+<li>In Fetchdeck enter the address it prints, or scan the QR code it shows, and tap <b>Connect</b>.</li>
 <li>Allow the request that Ghost Downloader shows on the computer.</li>
 </ol>
 <p>The script adds one Windows port forward (24380) and one firewall rule for your local network and VPN addresses (100.64.0.0/10). To undo both, run it again with <code>-Remove</code> at the end.</p>
@@ -37,10 +37,10 @@
 <li>Download <a href="share-prism.ps1" download>share-prism.ps1</a> to your Downloads folder.</li>
 <li>Right-click the Start button, open Terminal or PowerShell as administrator, and run:
 <pre>powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\share-prism.ps1"</pre></li>
-<li>In Fetchdeck choose <b>Prism</b>, enter the address and the code it prints, and tap <b>Connect</b>.</li>
+<li>In Fetchdeck choose <b>Prism</b>, enter the address and the code it prints, or scan the QR code it shows, and tap <b>Connect</b>.</li>
 </ol>
 <p>The helper starts when you sign in to Windows and runs without administrator rights. The script also adds one firewall rule for your local network and VPN addresses (port 24381). To undo everything, run it again with <code>-Remove</code> at the end. If someone else got the code, <code>-NewCode</code> makes a new one.</p>
-<p>Set it up before Fetchdeck 1.12.0? Download the script and run it once more. The speed limit, queues and statistics need the new helper. Your code stays the same.</p>
+<p>Set it up before Fetchdeck 1.12.0? Download the script and run it once more. The speed limit, queues and statistics need the new helper. Your code stays the same. The same goes for <b>Show Prism on the computer</b>, new in 1.13.0.</p>
 <h2 id="qbittorrent">qBittorrent</h2>
 <p>qBittorrent has a web interface of its own, so no script is needed.</p>
 <ol>
@@ -49,18 +49,29 @@
 <li>In Fetchdeck choose <b>qBittorrent</b> and enter the computer's address, the user name and the password. Add the port if it isn't 8080. From qBittorrent 5.2 an API key works too, with the user name left empty.</li>
 </ol>
 <p>Tap a torrent for its files, trackers, peers and options. Speed limits, RSS feeds, qBittorrent's settings and its log are at the bottom of the dashboard.</p>
+<h2 id="transmission">Transmission</h2>
+<ol>
+<li>In Transmission, open <b>Edit &gt; Preferences &gt; Remote</b>, allow remote access, and set a user name and password. On a server without a window, set <code>rpc-enabled</code>, <code>rpc-username</code> and <code>rpc-password</code> in <code>settings.json</code> while Transmission is stopped.</li>
+<li>If only certain addresses are allowed, add your network, like <code>192.168.1.*</code>.</li>
+<li>In Fetchdeck choose <b>Transmission</b> and enter the computer's address, the user name and the password. The port is 9091 unless you add another.</li>
+</ol>
 <h2 id="alerts">Alerts</h2>
 <p>On the <b>Computer</b> page, choose what Fetchdeck tells you about: finished downloads, failed ones, and captchas. These programs can't push to a phone, so the app looks by itself.</p>
 <ul>
 <li><b>Every 15 min</b> uses little battery. Android may wait longer.</li>
 <li><b>Right away</b> stays connected, with a small permanent notification, and uses more battery.</li>
 </ul>
+<p>With <b>Quiet hours</b> the phone stays silent and tells you afterwards. To hear about one download only, open its menu and turn on <b>Tell me when it's done</b>; that works with alerts off too.</p>
+<h2 id="schedule">Schedule</h2>
+<p>On the <b>Computer</b> page, <b>Start, stop and limit by the clock</b> lets the phone do these at the times you choose. The phone has to be on and reach the computer, and Android may be some minutes late.</p>
+<h2 id="offline">Adding links while the computer is off</h2>
+<p>Links you add then wait on the phone. They go out when the app next reaches that computer.</p>
 <h2 id="network">Can't connect?</h2>
-<p>Android 17 asks whether Fetchdeck may reach devices on your local network. If you refused, tap <b>Allow</b> where the app says so, or allow it in Android's settings for the app. <b>Find on my network</b> looks for the four programs at their usual ports.</p>
+<p>Android 17 asks whether Fetchdeck may reach devices on your local network. If you refused, tap <b>Allow</b> where the app says so, or allow it in Android's settings for the app. <b>Find on my network</b> looks for the programs at their usual ports.</p>
 <h2 id="wake">Waking the computer</h2>
 <p>Turn on Wake-on-LAN in the computer's BIOS and network card settings. In Fetchdeck open the menu next to the downloader, choose <b>Wake the computer</b>, and enter the MAC address of its network card. On Windows, <code>getmac</code> shows it. The phone has to be on the same network.</p>
 <h2>Stay safe</h2>
-<p>The connections to Ghost Downloader, Prism and JDownloader without an account are not encrypted, and neither is qBittorrent unless its address starts with https://. Use it at home or over a VPN, and never forward the ports on your router.</p>
+<p>The connections to Ghost Downloader, Prism and JDownloader without an account are not encrypted, and neither are qBittorrent and Transmission unless their address starts with https://. Use it at home or over a VPN, and never forward the ports on your router.</p>
 <p>No computer at hand? Tap <b>Try the demo</b> in the app.</p>
-<p><a href="privacy.html">Privacy policy</a>. Fetchdeck is an independent app, not made by the Ghost Downloader, JDownloader, Prism or qBittorrent projects.</p>
+<p><a href="privacy.html">Privacy policy</a>. Fetchdeck is an independent app, not made by the Ghost Downloader, JDownloader, Prism, qBittorrent or Transmission projects.</p>
 </body></html>
