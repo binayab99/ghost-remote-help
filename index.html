@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up Fetchdeck</title>
 <style>body{font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;color:#16181f;background:#fff}h1{line-height:1.2}pre{background:#eef1fa;padding:.8rem;border-radius:.5rem;overflow-x:auto}code{font-size:.95em}li{margin:.6rem 0}</style></head><body>
 <h1>Set up Fetchdeck</h1>
-<p>Fetchdeck is an Android remote control for <a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">Ghost Downloader 3</a>, <a href="https://jdownloader.org">JDownloader 2</a> and <a href="https://github.com/FortoGraphy/prism-download-manager">Prism</a> on your computer.</p>
+<p>Fetchdeck is an Android remote control for <a href="https://github.com/XiaoYouChR/Ghost-Downloader-3">Ghost Downloader 3</a>, <a href="https://jdownloader.org">JDownloader 2</a>, <a href="https://github.com/FortoGraphy/prism-download-manager">Prism</a> and <a href="https://www.qbittorrent.org">qBittorrent</a> on your computer.</p>
 <h2>JDownloader</h2>
 <p>In JDownloader, open <b>Settings &gt; My.JDownloader</b> and sign in (an account is free). In Fetchdeck choose <b>JDownloader</b> and sign in with the same account. Nothing else is needed, and it works from anywhere.</p>
 <h2>Ghost Downloader</h2>
@@ -30,8 +30,15 @@
 <li>In Fetchdeck choose <b>Prism</b>, enter the address and the code it prints, and tap <b>Connect</b>.</li>
 </ol>
 <p>The helper starts when you sign in to Windows and runs without administrator rights. The script also adds one firewall rule for your local network and VPN addresses (port 24381). To undo everything, run it again with <code>-Remove</code> at the end. If someone else got the code, <code>-NewCode</code> makes a new one.</p>
+<h2 id="qbittorrent">qBittorrent</h2>
+<p>qBittorrent has a web interface of its own, so no script is needed.</p>
+<ol>
+<li>In qBittorrent, open <b>Tools &gt; Options &gt; WebUI</b>, turn on the Web User Interface, and set a user name and password.</li>
+<li>If Windows asks, allow qBittorrent on private networks.</li>
+<li>In Fetchdeck choose <b>qBittorrent</b> and enter the computer's address, the user name and the password. Add the port if it isn't 8080. From qBittorrent 5.2 an API key works too, with the user name left empty.</li>
+</ol>
 <h2>Stay safe</h2>
-<p>The connections to Ghost Downloader and Prism are not encrypted. Use it at home or over a VPN, and never forward the ports on your router.</p>
+<p>The connections to Ghost Downloader and Prism are not encrypted, and neither is qBittorrent unless its address starts with https://. Use it at home or over a VPN, and never forward the ports on your router.</p>
 <p>No computer at hand? Tap <b>Try the demo</b> in the app.</p>
-<p><a href="privacy.html">Privacy policy</a>. Fetchdeck is an independent app, not made by the Ghost Downloader, JDownloader or Prism projects.</p>
+<p><a href="privacy.html">Privacy policy</a>. Fetchdeck is an independent app, not made by the Ghost Downloader, JDownloader, Prism or qBittorrent projects.</p>
 </body></html>
